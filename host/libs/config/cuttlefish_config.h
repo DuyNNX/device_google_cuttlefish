@@ -715,6 +715,7 @@ class CuttlefishConfig {
     std::string new_vbmeta_vendor_dlkm_image() const;
     std::string vbmeta_system_dlkm_image() const;
     std::string new_vbmeta_system_dlkm_image() const;
+    std::string default_vvmtruststore_file_name() const;
     std::string vvmtruststore_path() const;
     std::string default_target_zip() const;
     std::string system_target_zip() const;
@@ -955,6 +956,8 @@ class CuttlefishConfig {
         const std::string& vbmeta_system_dlkm_image);
     void set_new_vbmeta_system_dlkm_image(
         const std::string& vbmeta_system_dlkm_image);
+    void set_default_vvmtruststore_file_name(
+        const std::string& default_vvmtruststore_file_name);
     void set_vvmtruststore_path(const std::string& vvmtruststore_path);
     void set_default_target_zip(const std::string& default_target_zip);
     void set_system_target_zip(const std::string& system_target_zip);

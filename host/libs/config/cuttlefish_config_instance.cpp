@@ -486,6 +486,18 @@ void CuttlefishConfig::MutableInstanceSpecific::set_kernel_path(
     const std::string& kernel_path) {
   (*Dictionary())[kKernelPath] = kernel_path;
 }
+static constexpr char kDefaultVvmtruststoreFileName[] =
+    "default_vvmtruststore_file_name";
+void CuttlefishConfig::MutableInstanceSpecific::
+    set_default_vvmtruststore_file_name(
+        const std::string& default_vvmtruststore_file_name) {
+  (*Dictionary())[kDefaultVvmtruststoreFileName] =
+      default_vvmtruststore_file_name;
+}
+std::string
+CuttlefishConfig::InstanceSpecific::default_vvmtruststore_file_name() const {
+  return (*Dictionary())[kDefaultVvmtruststoreFileName].asString();
+}
 static constexpr char kVvmtruststorePath[] = "vvmtruststore_path";
 void CuttlefishConfig::MutableInstanceSpecific::set_vvmtruststore_path(
     const std::string& vvmtruststore_path) {
