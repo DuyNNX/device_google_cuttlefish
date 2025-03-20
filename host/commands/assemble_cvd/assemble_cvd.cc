@@ -653,6 +653,8 @@ Result<int> AssembleCvdMain(int argc, char** argv) {
 } // namespace cuttlefish
 
 int main(int argc, char** argv) {
+  LOG(FATAL) << "please download this via `cvd fetch`.";
+  return -1;
   auto res = cuttlefish::AssembleCvdMain(argc, argv);
   if (res.ok()) {
     return *res;
