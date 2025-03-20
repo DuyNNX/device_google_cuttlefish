@@ -52,6 +52,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8747c16a_9531b164",
+        "filename": "host/commands/sensors_simulator/sensors_simulator.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1101616
+      },
+      "writtenOn": "2025-03-20T20:59:00Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "e9737983_7a3e0e25",
+      "range": {
+        "startLine": 35,
+        "startChar": 12,
+        "endLine": 35,
+        "endChar": 28
+      },
+      "revId": "18cd7c64cfd197f70043c0d2a51dc835cbf58027",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "3a96265e_6bca247e",
@@ -89,6 +113,30 @@
       "side": 1,
       "message": "Alternatively, there is also [`std::variant`](https://en.cppreference.com/w/cpp/utility/variant) which is safer but a little unwieldy. ([go/totw/155](http://go/totw/155))",
       "parentUuid": "3a96265e_6bca247e",
+      "range": {
+        "startLine": 29,
+        "startChar": 0,
+        "endLine": 34,
+        "endChar": 2
+      },
+      "revId": "18cd7c64cfd197f70043c0d2a51dc835cbf58027",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "75af88c0_0fbb82a7",
+        "filename": "host/commands/sensors_simulator/sensors_simulator.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1101616
+      },
+      "writtenOn": "2025-03-20T20:59:00Z",
+      "side": 1,
+      "message": "Fixed with struct for simplicity. Thanks!",
+      "parentUuid": "c68d0f3b_1b0393ed",
       "range": {
         "startLine": 29,
         "startChar": 0,
