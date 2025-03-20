@@ -26,6 +26,8 @@ else ifneq (,$(findstring x86_tv,$(PRODUCT_NAME)))
 TARGET_KERNEL_USE ?= 6.1
 else ifneq (,$(findstring _desktop,$(PRODUCT_NAME)))
 TARGET_KERNEL_USE ?= 6.6
+else ifneq (,$(findstring gwear,$(PRODUCT_NAME)))
+TARGET_KERNEL_USE ?= 6.6
 else
 TARGET_KERNEL_USE ?= 6.12
 endif
