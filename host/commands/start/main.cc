@@ -306,5 +306,7 @@ int CvdInternalStartMain(int argc, char** argv) {
 }  // namespace cuttlefish
 
 int main(int argc, char** argv) {
+  LOG(FATAL) << "Please download this via `cvd fetch`.";
+  return -1;
   return cuttlefish::CvdInternalStartMain(argc, argv);
 }
