@@ -1,0 +1,78 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e9737983_7a3e0e25",
+        "filename": "host/commands/sensors_simulator/sensors_simulator.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2025-03-20T04:55:53Z",
+      "side": 1,
+      "message": "nit: `IsScalarSensor`",
+      "range": {
+        "startLine": 35,
+        "startChar": 12,
+        "endLine": 35,
+        "endChar": 28
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "8df7294c_791a2f45",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "host/commands/sensors_simulator/sensors_simulator.cpp",
+              "range": {
+                "startLine": 35,
+                "startChar": 0,
+                "endLine": 36,
+                "endChar": 0
+              },
+              "replacement": "static bool IsScalarSensor(int id) {\n"
+            },
+            {
+              "path": "host/commands/sensors_simulator/sensors_simulator.cpp",
+              "range": {
+                "startLine": 129,
+                "startChar": 0,
+                "endLine": 130,
+                "endChar": 0
+              },
+              "replacement": "      if (IsScalarSensor(id)) {\n"
+            }
+          ]
+        }
+      ],
+      "revId": "18cd7c64cfd197f70043c0d2a51dc835cbf58027",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "3a96265e_6bca247e",
+        "filename": "host/commands/sensors_simulator/sensors_simulator.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2025-03-20T04:55:53Z",
+      "side": 1,
+      "message": "Rather than a union, can this be a struct, with both members zero-initialized?\n\nAt best a union saves some memory between storing multiple elements, and at worst misusing the union results in invalid usage of memory by reading bytes representing one type as a different type. By comparison, a mistake in using the wrong member of a struct only results in accessing a default-initialized value of the correct type, making it an application logic error rather than undefined behavior.",
+      "range": {
+        "startLine": 29,
+        "startChar": 0,
+        "endLine": 34,
+        "endChar": 2
+      },
+      "revId": "18cd7c64cfd197f70043c0d2a51dc835cbf58027",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
