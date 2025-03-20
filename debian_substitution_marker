@@ -1,0 +1,4 @@
+symlinks: {
+  target: "/usr/lib/cuttlefish-common/bin/assemble_cvd"
+  link_name: "bin/assemble_cvd"
+}
