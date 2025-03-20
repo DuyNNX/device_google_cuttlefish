@@ -72,6 +72,24 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "46d54b88_09c4ae42",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1986685
+      },
+      "writtenOn": "2025-03-20T16:19:18Z",
+      "side": 1,
+      "message": "Thanks for checking!",
+      "parentUuid": "e63a00ce_df2c7fbf",
+      "revId": "e099af6083353dbf894448572a15aba5133b2556",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "f951d740_189acec1",
@@ -194,6 +212,54 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "1277ad3c_571a72bc",
+        "filename": "host/commands/assemble_cvd/disk_flags.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 248,
+      "author": {
+        "id": 1986685
+      },
+      "writtenOn": "2025-03-20T16:19:18Z",
+      "side": 1,
+      "message": "Nice catch! I haven\u0027t tought about this feature.\n\nDone.",
+      "parentUuid": "1eb9b9b2_78c2e9a3",
+      "range": {
+        "startLine": 248,
+        "startChar": 8,
+        "endLine": 248,
+        "endChar": 64
+      },
+      "revId": "e099af6083353dbf894448572a15aba5133b2556",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f0658b8f_c5199849",
+        "filename": "host/commands/assemble_cvd/disk_flags.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 248,
+      "author": {
+        "id": 1986685
+      },
+      "writtenOn": "2025-03-20T16:19:18Z",
+      "side": 1,
+      "message": "This is already the case because of the logic in this file in lines 912-916: if `default_vvmtruststore_file_name` is only set for the first instance, then that will make `vvmtruststore_path` set for the first instance which, in turn, will be cloned over to all instances in `DiskImageFlagsVectorization()`.\n\nSee the 1. manual test case I executed in the commit message.\n\nShall I still put this logic here?",
+      "parentUuid": "f951d740_189acec1",
+      "range": {
+        "startLine": 247,
+        "startChar": 4,
+        "endLine": 248,
+        "endChar": 67
+      },
+      "revId": "e099af6083353dbf894448572a15aba5133b2556",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "2552f86b_daeafa39",
@@ -231,6 +297,30 @@
           ]
         }
       ],
+      "revId": "e099af6083353dbf894448572a15aba5133b2556",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "35b84422_ee980c69",
+        "filename": "host/commands/assemble_cvd/disk_flags.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 292,
+      "author": {
+        "id": 1986685
+      },
+      "writtenOn": "2025-03-20T16:19:18Z",
+      "side": 1,
+      "message": "Good point, done.",
+      "parentUuid": "2552f86b_daeafa39",
+      "range": {
+        "startLine": 292,
+        "startChar": 2,
+        "endLine": 292,
+        "endChar": 36
+      },
       "revId": "e099af6083353dbf894448572a15aba5133b2556",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
