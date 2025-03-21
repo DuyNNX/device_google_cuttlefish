@@ -1,0 +1,4 @@
+symlinks: {
+  target: "/usr/lib/cuttlefish-common/bin/cvd_internal_start"
+  link_name: "bin/invalid"
+}
