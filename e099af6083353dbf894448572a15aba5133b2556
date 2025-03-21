@@ -262,6 +262,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "49ab7bbb_af77ba9a",
+        "filename": "host/commands/assemble_cvd/disk_flags.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 248,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2025-03-21T19:27:49Z",
+      "side": 1,
+      "message": "In that case I\u0027m a bit confused why `default_vvmtruststore_file_name` is being saved into `CuttlefishConfig`.  If the only relevant output is the `vvmtruststore_path`, with the `--vvmtruststore_path` flag taking precedence and the `--default_vvmtruststore_file_name` path being used to define a fallback here, can `default_vvmtruststore_file_name` be left out of the config?",
+      "parentUuid": "f0658b8f_c5199849",
+      "range": {
+        "startLine": 247,
+        "startChar": 4,
+        "endLine": 248,
+        "endChar": 67
+      },
+      "revId": "e099af6083353dbf894448572a15aba5133b2556",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "2552f86b_daeafa39",
         "filename": "host/commands/assemble_cvd/disk_flags.cc",
         "patchSetId": 1
