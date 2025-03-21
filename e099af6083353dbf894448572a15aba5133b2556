@@ -286,6 +286,30 @@
     {
       "unresolved": true,
       "key": {
+        "uuid": "e7ef7f34_a854cbde",
+        "filename": "host/commands/assemble_cvd/disk_flags.cc",
+        "patchSetId": 1
+      },
+      "lineNbr": 248,
+      "author": {
+        "id": 1986685
+      },
+      "writtenOn": "2025-03-21T20:28:17Z",
+      "side": 1,
+      "message": "Indeed, thank you, having `default_vvmtruststore_file_name` in the config was completely unnecesseary: I\u0027ve tested it, and the `default_vvmtruststore_file_name` parameter still works without it as expected.\n\nPTAL.",
+      "parentUuid": "49ab7bbb_af77ba9a",
+      "range": {
+        "startLine": 247,
+        "startChar": 4,
+        "endLine": 248,
+        "endChar": 67
+      },
+      "revId": "e099af6083353dbf894448572a15aba5133b2556",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
         "uuid": "2552f86b_daeafa39",
         "filename": "host/commands/assemble_cvd/disk_flags.cc",
         "patchSetId": 1
