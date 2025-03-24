@@ -206,6 +206,10 @@ PRODUCT_PACKAGES += \
     cuttlefish_overlay_uwb \
     cuttlefish_overlay_uwb_gsi \
 
+# NFC libnfc-nci.conf
+PRODUCT_PACKAGES += \
+    libnfc-nci.conf-default
+
 #
 # Satellite vendor service for CF
 #
