@@ -1,0 +1,210 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "2fec857e_be3fba90",
+        "filename": "host/commands/jcardsim/src/com/android/javacard/jcproxy/ByteArrayConverter.java",
+        "patchSetId": 5
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1043663
+      },
+      "writtenOn": "2025-03-24T20:05:23Z",
+      "side": 1,
+      "message": "Should be lowercase.  Even better, use a more descriptive name like \"length\".",
+      "range": {
+        "startLine": 55,
+        "startChar": 14,
+        "endLine": 55,
+        "endChar": 15
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "6ec3dd38_866eb7de",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "host/commands/jcardsim/src/com/android/javacard/jcproxy/ByteArrayConverter.java",
+              "range": {
+                "startLine": 55,
+                "startChar": 0,
+                "endLine": 57,
+                "endChar": 0
+              },
+              "replacement": "    final int length \u003d str.length();\n    if (length % 2 !\u003d 0) {\n"
+            },
+            {
+              "path": "host/commands/jcardsim/src/com/android/javacard/jcproxy/ByteArrayConverter.java",
+              "range": {
+                "startLine": 58,
+                "startChar": 0,
+                "endLine": 59,
+                "endChar": 0
+              },
+              "replacement": "          \"Input hex string length must be an even number.\" + \" Length \u003d \" + length);\n"
+            },
+            {
+              "path": "host/commands/jcardsim/src/com/android/javacard/jcproxy/ByteArrayConverter.java",
+              "range": {
+                "startLine": 60,
+                "startChar": 0,
+                "endLine": 62,
+                "endChar": 0
+              },
+              "replacement": "    final byte[] bytes \u003d new byte[length / 2];\n    for (int i \u003d 0; i \u003c length; i +\u003d 2) {\n"
+            }
+          ]
+        }
+      ],
+      "revId": "3db21f7e41895d09f924ac6d56e10881278392c0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "898065cb_195a3612",
+        "filename": "host/commands/jcardsim/src/com/android/javacard/jcproxy/JCardSimulator.java",
+        "patchSetId": 5
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1043663
+      },
+      "writtenOn": "2025-03-24T20:05:23Z",
+      "side": 1,
+      "message": "This is okay for now, but we should probably refactor and make it easier to add applets without modifying.  Perhaps something like creating a singleton AppletRegistry.  Each applet would have an AppletRegistryEntry subclass that registers itself in a `static` block, then the JCardSimulator could iterate through the registered AppletRegistryEntry instances and install each of them.",
+      "range": {
+        "startLine": 34,
+        "startChar": 1,
+        "endLine": 34,
+        "endChar": 70
+      },
+      "revId": "3db21f7e41895d09f924ac6d56e10881278392c0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "376fe6d7_4597a50d",
+        "filename": "host/commands/jcardsim/src/com/android/javacard/jcproxy/JCardSimulator.java",
+        "patchSetId": 5
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1043663
+      },
+      "writtenOn": "2025-03-24T20:05:23Z",
+      "side": 1,
+      "message": "Please fix this INFO reported by Tip Prediction: AI Readability\n\nAnalyzer Description: Runs go/tip-prediction tool on the commit.\nOwner: peeps-genai-team@google.com\n\nAI Readability\n\nReview [go/java-style#s4.8.2.1-variables-per-declaration](http://go/java-style#s4.8.2.1-variables-per-declaration) - it may improve this code:\n\nEvery variable declaration (field or local) declares only one variable: declarations such as `int a, b;` are not used.\n**Exception:** Multiple variable declarations are acceptable in the header of a `for` loop.\n\nWas this tip helpful? [Yes 👍](http://go/gerrit-tip-prediction-thumbs-up?title\u003d[Yes%20👍]%20https%3A%2F%2Fandroid%2Fc%2Fdevice%2Fgoogle%2Fcuttlefish%2F%2B%2F3403099%2F5) / [No 👎](http://go/gerrit-tip-prediction-thumbs-down?title\u003d[No%20👎]%20https%3A%2F%2Fandroid%2Fc%2Fdevice%2Fgoogle%2Fcuttlefish%2F%2B%2F3403099%2F5)\nWould you like to provide additional [feedback](http://go/gerrit-tip-prediction-feedback?title\u003d[Feedback]%20https%3A%2F%2Fandroid%2Fc%2Fdevice%2Fgoogle%2Fcuttlefish%2F%2B%2F3403099%2F5)?\nWant to opt out of Tip Predictions completely? [Opt out](http://go/gerrit-tip-prediction-optout)\nOther questions? Check out the [FAQs](http://go/gerrit-tip-prediction-faqs).",
+      "range": {
+        "startLine": 98,
+        "startChar": 5,
+        "endLine": 98,
+        "endChar": 38
+      },
+      "revId": "3db21f7e41895d09f924ac6d56e10881278392c0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "698b4cb9_cdbae62c",
+        "filename": "host/commands/jcardsim/src/com/android/javacard/jcproxy/KeymintOEMProvision.java",
+        "patchSetId": 5
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1043663
+      },
+      "writtenOn": "2025-03-24T20:05:23Z",
+      "side": 1,
+      "message": "Please add JavaDoc to this and other public classes.",
+      "revId": "3db21f7e41895d09f924ac6d56e10881278392c0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "c8cdd3cd_b4a1b702",
+        "filename": "host/commands/jcardsim/src/com/android/javacard/jcproxy/KeymintOEMProvision.java",
+        "patchSetId": 5
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1043663
+      },
+      "writtenOn": "2025-03-24T20:05:23Z",
+      "side": 1,
+      "message": "Nit:  If you move this comment before the \u0027+\u0027 (and the \u0027+\u0027 to the next line), this will get formatted much more nicely.  It will end up like:\n\n    83 // array(3)\n    + \"A4\" // map(4) - Key Parameters\n    \nand so on.",
+      "range": {
+        "startLine": 35,
+        "startChar": 12,
+        "endLine": 35,
+        "endChar": 23
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "f2edfa19_1ed57442",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "host/commands/jcardsim/src/com/android/javacard/jcproxy/KeymintOEMProvision.java",
+              "range": {
+                "startLine": 34,
+                "startChar": 0,
+                "endLine": 62,
+                "endChar": 0
+              },
+              "replacement": "      \"83\" // array(3)\n          + \"A4\" // map(4) - KeyParameters\n          + \"1A10000002\" // unsigned(268435458)\n          + \"03\" // unsigned(3)\n          + \"1A20000005\" // unsigned(536870917)\n          + \"41\" // bytes(1)\n          + \"04\" // 0x04\n          + \"1A1000000A\" // unsigned(268435466)\n          + \"01\" // unsigned(1)\n          + \"1A20000001\" // unsigned(536870913)\n          + \"41\" // bytes(1)\n          + \"03\" // 0x03\n          + \"03\" // unsigned(3) - KeyFormat(RAW)\n          + \"5841\" // bytes(65)   - public key\n"
+            }
+          ]
+        }
+      ],
+      "revId": "3db21f7e41895d09f924ac6d56e10881278392c0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "82a4c6b6_14394c1a",
+        "filename": "host/commands/jcardsim/src/com/android/javacard/jcproxy/KeymintProvision.java",
+        "patchSetId": 5
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1043663
+      },
+      "writtenOn": "2025-03-24T20:05:23Z",
+      "side": 1,
+      "message": "Shouldn\u0027t this be declared abstract?  If you\u0027re going to have a default implementation, why declare the class abstract?",
+      "range": {
+        "startLine": 35,
+        "startChar": 2,
+        "endLine": 35,
+        "endChar": 8
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "cc00c265_3b80fcc8",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "host/commands/jcardsim/src/com/android/javacard/jcproxy/KeymintProvision.java",
+              "range": {
+                "startLine": 24,
+                "startChar": 0,
+                "endLine": 25,
+                "endChar": 0
+              },
+              "replacement": "public class KeymintProvision {\n"
+            }
+          ]
+        }
+      ],
+      "revId": "3db21f7e41895d09f924ac6d56e10881278392c0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
