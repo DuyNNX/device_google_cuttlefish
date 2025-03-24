@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "957adca4_6d8b9cce",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1466604
+      },
+      "writtenOn": "2025-03-24T17:32:08Z",
+      "side": 1,
+      "message": "https://cs.android.com/android/platform/superproject/main/+/main:device/google/cuttlefish/host/libs/config/config_flag.cpp;l\u003d87;drc\u003d9c843a66d11d85e1f69e944f1b37314d3e47aab1\n\nThis change will remove the resolution of the magic file path config_{$config}.json which is where cuttlefish config specific values are stored. Refer to https://cs.android.com/search?q\u003df:.*.json\u0026sq\u003d\u0026ss\u003dandroid%2Fplatform%2Fsuperproject%2Fmain:device%2Fgoogle%2Fcuttlefish%2Fshared%2F for all of these configs.\n\nWhat you could instead do is make the foldable config an additive value to the config that is a part of android-info.txt and remove it from the configs.\n\nThen update the config reader to also respect this foldable setting. The custom actions population would have to be updated to account for this extra setting that has now been removed from the config_*.json file.",
+      "revId": "3b500f38f40fd630289fc36e1170f9851bc36467",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
