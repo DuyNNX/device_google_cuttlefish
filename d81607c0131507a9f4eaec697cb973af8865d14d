@@ -1,0 +1,91 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "5be952e2_c675a1e6",
+        "filename": "guest/hals/secure_element/SecureElement.cpp",
+        "patchSetId": 8
+      },
+      "lineNbr": 163,
+      "author": {
+        "id": 1043663
+      },
+      "writtenOn": "2025-03-24T17:55:23Z",
+      "side": 1,
+      "message": "A given input CLA (from resApduBuf) will always get the same channel.  This is going to cause problems for any tests that actually use multiple channels.",
+      "range": {
+        "startLine": 163,
+        "startChar": 1,
+        "endLine": 163,
+        "endChar": 31
+      },
+      "revId": "d81607c0131507a9f4eaec697cb973af8865d14d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "77c354ec_85f6881c",
+        "filename": "guest/hals/secure_element/SecureElement.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1043663
+      },
+      "writtenOn": "2025-03-24T17:55:23Z",
+      "side": 1,
+      "message": "This shouldn\u0027t be necessary, because you\u0027re already in that namespace.",
+      "range": {
+        "startLine": 25,
+        "startChar": 6,
+        "endLine": 25,
+        "endChar": 47
+      },
+      "revId": "d81607c0131507a9f4eaec697cb973af8865d14d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "eb8c12ae_1e8b35ec",
+        "filename": "guest/hals/secure_element/android.hardware.secure_element-service.jcardsim.xml",
+        "patchSetId": 8
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1043663
+      },
+      "writtenOn": "2025-03-24T17:55:23Z",
+      "side": 1,
+      "message": "This should be eSE0, shouldn\u0027t it?",
+      "range": {
+        "startLine": 5,
+        "startChar": 31,
+        "endLine": 5,
+        "endChar": 35
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "d688d561_ee915795",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "guest/hals/secure_element/android.hardware.secure_element-service.jcardsim.xml",
+              "range": {
+                "startLine": 5,
+                "startChar": 0,
+                "endLine": 6,
+                "endChar": 0
+              },
+              "replacement": "        \u003cfqname\u003eISecureElement/eSE0\u003c/fqname\u003e\n"
+            }
+          ]
+        }
+      ],
+      "revId": "d81607c0131507a9f4eaec697cb973af8865d14d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
