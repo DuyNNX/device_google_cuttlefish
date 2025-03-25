@@ -22,6 +22,30 @@
       },
       "revId": "565987c584c12fa1fc6c04acab58ac7b217529d3",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "1f52e5ba_6675ae11",
+        "filename": "host/commands/run_cvd/launch/sensors_simulator.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1101616
+      },
+      "writtenOn": "2025-03-25T13:47:46Z",
+      "side": 1,
+      "message": "Hm, the new sensor HAL won\u0027t fully work. There will be an issue when rebooting CF. \n\nFortunately, the whole stack won\u0027t impact CF until we actually switch to the new sensor HAL (aosp/3559204). \n\nI guess we can:\n(1) Land the patch series in AOSP (\"reland-new-cf-sensor-hal\").\n(2) Submit a CL to the CF host tool repo to for `run_cvd` change in this CL. (This CL is the only one in the stack that touches `run_cvd`.)\n(3) CP and land aosp/3559204 in internal main to actually switch to the new sensor HAL.\n\nWDYT? Or do you recommend any other ways?",
+      "parentUuid": "f7638c42_68143305",
+      "range": {
+        "startLine": 37,
+        "startChar": 0,
+        "endLine": 38,
+        "endChar": 62
+      },
+      "revId": "565987c584c12fa1fc6c04acab58ac7b217529d3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
