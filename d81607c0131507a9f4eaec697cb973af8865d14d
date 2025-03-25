@@ -110,6 +110,30 @@
       ],
       "revId": "d81607c0131507a9f4eaec697cb973af8865d14d",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "37222924_1684fb69",
+        "filename": "guest/hals/secure_element/android.hardware.secure_element-service.jcardsim.xml",
+        "patchSetId": 8
+      },
+      "lineNbr": 5,
+      "author": {
+        "id": 1887766
+      },
+      "writtenOn": "2025-03-25T18:10:52Z",
+      "side": 1,
+      "message": "OMAPI starts searching by suffixing eSE with index starting from 1.\nhttps://cs.android.com/android/platform/superproject/main/+/main:packages/apps/SecureElement/src/com/android/se/SecureElementService.java;l\u003d245;drc\u003daf6fae67a49070ca75c26ceed5759576eb4d3573",
+      "parentUuid": "eb8c12ae_1e8b35ec",
+      "range": {
+        "startLine": 5,
+        "startChar": 31,
+        "endLine": 5,
+        "endChar": 35
+      },
+      "revId": "d81607c0131507a9f4eaec697cb973af8865d14d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
