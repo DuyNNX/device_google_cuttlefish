@@ -46,6 +46,30 @@
       },
       "revId": "565987c584c12fa1fc6c04acab58ac7b217529d3",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "83846e9d_7cdecf28",
+        "filename": "host/commands/run_cvd/launch/sensors_simulator.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1101616
+      },
+      "writtenOn": "2025-03-25T14:00:17Z",
+      "side": 1,
+      "message": "Note that (2)(3) can wait until CF migration is done.",
+      "parentUuid": "1f52e5ba_6675ae11",
+      "range": {
+        "startLine": 37,
+        "startChar": 0,
+        "endLine": 38,
+        "endChar": 62
+      },
+      "revId": "565987c584c12fa1fc6c04acab58ac7b217529d3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
