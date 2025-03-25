@@ -1,5 +1,23 @@
 {
-  "comments": [],
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "750896fc_35d8b5fe",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1067098
+      },
+      "writtenOn": "2025-03-25T19:59:39Z",
+      "side": 1,
+      "message": "Why don\u0027t you use required_images in these scripts instead of *.img? *.img will include some unnecessary files and the whole point of required_images is to avoid this.",
+      "revId": "8add585b965cc1f3df46f1b4287f7c2c3935c6e3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ],
   "submitRequirementResults": [
     {
       "submitRequirement": {
