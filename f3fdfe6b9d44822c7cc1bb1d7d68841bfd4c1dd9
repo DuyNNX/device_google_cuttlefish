@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "dae1f2d3_32a3fc38",
+        "filename": "host/commands/assemble_cvd/bootconfig_args.cpp",
+        "patchSetId": 14
+      },
+      "lineNbr": 225,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2025-03-25T07:53:00Z",
+      "side": 1,
+      "message": "Sorry, it just ocurred to me: if the Cuttlefish migration continues as planned, `secure_env` will continue to be the latest submitted version for now, but `assemble_cvd` and `run_cvd` will be built from a snapshot of the source from two weeks ago.\n\nI\u0027ll look tomorrow to see if it\u0027s possible to define a default implementation of the HAL from the guest side, so that even if parts of the host code are outdated the device will still launch.",
+      "range": {
+        "startLine": 212,
+        "startChar": 2,
+        "endLine": 225,
+        "endChar": 3
+      },
+      "revId": "f3fdfe6b9d44822c7cc1bb1d7d68841bfd4c1dd9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
