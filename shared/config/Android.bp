@@ -17,9 +17,10 @@ package {
     default_applicable_licenses: ["Android-Apache-2.0"],
 }
 
-filegroup {
+prebuilt_root {
     name: "device_google_cuttlefish_shared_config_pci_ids",
-    srcs: ["pci.ids"],
+    src: "pci.ids",
+    vendor: true,
     licenses: ["device_google_cuttlefish_shared_config_pci_ids_license"],
 }
 
