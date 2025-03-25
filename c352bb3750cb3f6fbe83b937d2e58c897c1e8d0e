@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "66820c54_f4f95196",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2025-03-25T20:47:37Z",
+      "side": 1,
+      "message": "FYI: We\u0027re in the progress of migrating this code to github. I uploaded this change in https://github.com/google/android-cuttlefish/pull/977",
+      "revId": "c352bb3750cb3f6fbe83b937d2e58c897c1e8d0e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
