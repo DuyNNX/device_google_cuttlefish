@@ -1,0 +1,27 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f7638c42_68143305",
+        "filename": "host/commands/run_cvd/launch/sensors_simulator.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2025-03-25T07:49:37Z",
+      "side": 1,
+      "message": "Sorry, it just occurred to me that if the Cuttlefish migration continues as planned this week, the version of `run_cvd` will effectively revert to a snapshot from two weeks ago when we did the migration to GitHub.\n\nSince we don\u0027t have `sensors_simulator` in the migrated set it will continue to be the new version, but will it work with an older version of `run_cvd`?",
+      "range": {
+        "startLine": 37,
+        "startChar": 0,
+        "endLine": 38,
+        "endChar": 62
+      },
+      "revId": "565987c584c12fa1fc6c04acab58ac7b217529d3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
