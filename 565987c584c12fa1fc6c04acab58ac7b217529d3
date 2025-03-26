@@ -70,6 +70,30 @@
       },
       "revId": "565987c584c12fa1fc6c04acab58ac7b217529d3",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "a171a77b_3e0db2d6",
+        "filename": "host/commands/run_cvd/launch/sensors_simulator.cpp",
+        "patchSetId": 3
+      },
+      "lineNbr": 38,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2025-03-26T00:50:49Z",
+      "side": 1,
+      "message": "Validated that this works with the migrated `run_cvd` from two weeks ago at patchset 4.",
+      "parentUuid": "83846e9d_7cdecf28",
+      "range": {
+        "startLine": 37,
+        "startChar": 0,
+        "endLine": 38,
+        "endChar": 62
+      },
+      "revId": "565987c584c12fa1fc6c04acab58ac7b217529d3",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
