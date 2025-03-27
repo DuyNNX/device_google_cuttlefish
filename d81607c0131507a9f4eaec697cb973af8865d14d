@@ -71,6 +71,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b9eda03b_9f505b3a",
+        "filename": "guest/hals/secure_element/SecureElement.h",
+        "patchSetId": 8
+      },
+      "lineNbr": 25,
+      "author": {
+        "id": 1887766
+      },
+      "writtenOn": "2025-03-27T22:32:55Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "77c354ec_85f6881c",
+      "range": {
+        "startLine": 25,
+        "startChar": 6,
+        "endLine": 25,
+        "endChar": 47
+      },
+      "revId": "d81607c0131507a9f4eaec697cb973af8865d14d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "eb8c12ae_1e8b35ec",
