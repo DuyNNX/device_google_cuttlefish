@@ -62,6 +62,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "8b297567_98fb4b8b",
+        "filename": "host/commands/jcardsim/src/com/android/javacard/jcproxy/ByteArrayConverter.java",
+        "patchSetId": 5
+      },
+      "lineNbr": 55,
+      "author": {
+        "id": 1887766
+      },
+      "writtenOn": "2025-03-27T04:47:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "2fec857e_be3fba90",
+      "range": {
+        "startLine": 55,
+        "startChar": 14,
+        "endLine": 55,
+        "endChar": 15
+      },
+      "revId": "3db21f7e41895d09f924ac6d56e10881278392c0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "898065cb_195a3612",
@@ -75,6 +99,30 @@
       "writtenOn": "2025-03-24T20:05:23Z",
       "side": 1,
       "message": "This is okay for now, but we should probably refactor and make it easier to add applets without modifying.  Perhaps something like creating a singleton AppletRegistry.  Each applet would have an AppletRegistryEntry subclass that registers itself in a `static` block, then the JCardSimulator could iterate through the registered AppletRegistryEntry instances and install each of them.",
+      "range": {
+        "startLine": 34,
+        "startChar": 1,
+        "endLine": 34,
+        "endChar": 70
+      },
+      "revId": "3db21f7e41895d09f924ac6d56e10881278392c0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "77b0f39a_ddd90e37",
+        "filename": "host/commands/jcardsim/src/com/android/javacard/jcproxy/JCardSimulator.java",
+        "patchSetId": 5
+      },
+      "lineNbr": 34,
+      "author": {
+        "id": 1887766
+      },
+      "writtenOn": "2025-03-27T04:47:12Z",
+      "side": 1,
+      "message": "Noted. Will refactor the code as suggested in next commit once this is submitted.",
+      "parentUuid": "898065cb_195a3612",
       "range": {
         "startLine": 34,
         "startChar": 1,
@@ -108,6 +156,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "fa8b9dfa_29260823",
+        "filename": "host/commands/jcardsim/src/com/android/javacard/jcproxy/JCardSimulator.java",
+        "patchSetId": 5
+      },
+      "lineNbr": 98,
+      "author": {
+        "id": 1887766
+      },
+      "writtenOn": "2025-03-27T04:47:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "376fe6d7_4597a50d",
+      "range": {
+        "startLine": 98,
+        "startChar": 5,
+        "endLine": 98,
+        "endChar": 38
+      },
+      "revId": "3db21f7e41895d09f924ac6d56e10881278392c0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "698b4cb9_cdbae62c",
@@ -121,6 +193,24 @@
       "writtenOn": "2025-03-24T20:05:23Z",
       "side": 1,
       "message": "Please add JavaDoc to this and other public classes.",
+      "revId": "3db21f7e41895d09f924ac6d56e10881278392c0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "943e41b8_19ec95af",
+        "filename": "host/commands/jcardsim/src/com/android/javacard/jcproxy/KeymintOEMProvision.java",
+        "patchSetId": 5
+      },
+      "lineNbr": 21,
+      "author": {
+        "id": 1887766
+      },
+      "writtenOn": "2025-03-27T04:47:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "698b4cb9_cdbae62c",
       "revId": "3db21f7e41895d09f924ac6d56e10881278392c0",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
@@ -166,6 +256,30 @@
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     },
     {
+      "unresolved": false,
+      "key": {
+        "uuid": "b2917d0e_e16df2df",
+        "filename": "host/commands/jcardsim/src/com/android/javacard/jcproxy/KeymintOEMProvision.java",
+        "patchSetId": 5
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1887766
+      },
+      "writtenOn": "2025-03-27T04:47:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "c8cdd3cd_b4a1b702",
+      "range": {
+        "startLine": 35,
+        "startChar": 12,
+        "endLine": 35,
+        "endChar": 23
+      },
+      "revId": "3db21f7e41895d09f924ac6d56e10881278392c0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
       "unresolved": true,
       "key": {
         "uuid": "82a4c6b6_14394c1a",
@@ -203,6 +317,30 @@
           ]
         }
       ],
+      "revId": "3db21f7e41895d09f924ac6d56e10881278392c0",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "50b30cbe_cc42609a",
+        "filename": "host/commands/jcardsim/src/com/android/javacard/jcproxy/KeymintProvision.java",
+        "patchSetId": 5
+      },
+      "lineNbr": 35,
+      "author": {
+        "id": 1887766
+      },
+      "writtenOn": "2025-03-27T04:47:12Z",
+      "side": 1,
+      "message": "Done",
+      "parentUuid": "82a4c6b6_14394c1a",
+      "range": {
+        "startLine": 35,
+        "startChar": 2,
+        "endLine": 35,
+        "endChar": 8
+      },
       "revId": "3db21f7e41895d09f924ac6d56e10881278392c0",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
