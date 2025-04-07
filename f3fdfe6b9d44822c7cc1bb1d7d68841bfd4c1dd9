@@ -22,6 +22,30 @@
       },
       "revId": "f3fdfe6b9d44822c7cc1bb1d7d68841bfd4c1dd9",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "50b3f938_e192df17",
+        "filename": "host/commands/assemble_cvd/bootconfig_args.cpp",
+        "patchSetId": 14
+      },
+      "lineNbr": 225,
+      "author": {
+        "id": 1887766
+      },
+      "writtenOn": "2025-04-07T20:50:45Z",
+      "side": 1,
+      "message": "Did you got a chance to look at this ?",
+      "parentUuid": "dae1f2d3_32a3fc38",
+      "range": {
+        "startLine": 212,
+        "startChar": 2,
+        "endLine": 225,
+        "endChar": 3
+      },
+      "revId": "f3fdfe6b9d44822c7cc1bb1d7d68841bfd4c1dd9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
