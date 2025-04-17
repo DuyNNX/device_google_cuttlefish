@@ -37,3 +37,6 @@ allow init mcu_control_device:chr_file rw_file_perms;
 allow init mcu_uart_device:chr_file rw_file_perms;
 
 allow init frp_block_device:blk_file setattr;
+
+allow toolbox self:capability { net_admin sys_module };
+allow toolbox self:udp_socket create;

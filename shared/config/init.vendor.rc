@@ -90,6 +90,9 @@ on property:sys.boot_completed=1
     mkdir /mnt/vendor/custom 0755 root root
     mount ext2 /dev/block/by-name/custom /mnt/vendor/custom loop rw sync
 
+on sys-boot-completed-set
+    exec -- /system/bin/ifconfig eth1 down > /dev/null 2>&1
+
 # We want one opportunity per boot to enable zram, so we
 # use a trigger we fire from the above stanza. If
 # persist.sys.zram_enabled becomes true after boot,
