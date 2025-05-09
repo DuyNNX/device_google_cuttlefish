@@ -46,6 +46,30 @@
       },
       "revId": "f3fdfe6b9d44822c7cc1bb1d7d68841bfd4c1dd9",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "e9e1bded_df93c711",
+        "filename": "host/commands/assemble_cvd/bootconfig_args.cpp",
+        "patchSetId": 14
+      },
+      "lineNbr": 225,
+      "author": {
+        "id": 1887766
+      },
+      "writtenOn": "2025-05-09T16:43:23Z",
+      "side": 1,
+      "message": "I moved the code related to defining `enable_jcard_simulator` flag and setting the vendor apex file for strongbox and secure element based on the flag status to GitHub.",
+      "parentUuid": "50b3f938_e192df17",
+      "range": {
+        "startLine": 212,
+        "startChar": 2,
+        "endLine": 225,
+        "endChar": 3
+      },
+      "revId": "f3fdfe6b9d44822c7cc1bb1d7d68841bfd4c1dd9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
