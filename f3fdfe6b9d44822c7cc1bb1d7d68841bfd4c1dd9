@@ -94,6 +94,30 @@
       },
       "revId": "f3fdfe6b9d44822c7cc1bb1d7d68841bfd4c1dd9",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "9161314f_912575ce",
+        "filename": "host/commands/assemble_cvd/bootconfig_args.cpp",
+        "patchSetId": 14
+      },
+      "lineNbr": 225,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2025-05-12T21:30:58Z",
+      "side": 1,
+      "message": "It\u0027ll probably go smoother to still include the changes made in the GitHub PR in this project as well to make sure it releases as soon as possible, we are having some difficulty cutting over to the migrated versions so submitting in both places guarantees your code will be available as soon as possible.\n\nSorry about the trouble.",
+      "parentUuid": "f8e59a30_bbb1ae8c",
+      "range": {
+        "startLine": 212,
+        "startChar": 2,
+        "endLine": 225,
+        "endChar": 3
+      },
+      "revId": "f3fdfe6b9d44822c7cc1bb1d7d68841bfd4c1dd9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
