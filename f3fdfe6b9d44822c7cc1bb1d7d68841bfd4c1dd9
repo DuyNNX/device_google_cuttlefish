@@ -70,6 +70,30 @@
       },
       "revId": "f3fdfe6b9d44822c7cc1bb1d7d68841bfd4c1dd9",
       "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "f8e59a30_bbb1ae8c",
+        "filename": "host/commands/assemble_cvd/bootconfig_args.cpp",
+        "patchSetId": 14
+      },
+      "lineNbr": 225,
+      "author": {
+        "id": 1291337
+      },
+      "writtenOn": "2025-05-12T21:29:17Z",
+      "side": 1,
+      "message": "Thank you!\n\nThis change looks good, but unfortunately I can\u0027t approve it on AOSP anymore due to the [shutdown of AOSP development](https://www.androidauthority.com/google-android-development-aosp-3538503/) so it will have to be submitted internally.",
+      "parentUuid": "e9e1bded_df93c711",
+      "range": {
+        "startLine": 212,
+        "startChar": 2,
+        "endLine": 225,
+        "endChar": 3
+      },
+      "revId": "f3fdfe6b9d44822c7cc1bb1d7d68841bfd4c1dd9",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
     }
   ]
 }
