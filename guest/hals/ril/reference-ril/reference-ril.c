@@ -4407,8 +4407,7 @@ void sendUnsolNetworkScanResult(void *param __unused) {
 }
 
 void onIccSlotStatus(RIL_Token t) {
-    RIL_SimSlotStatus_V1_2 *pSimSlotStatusList =
-        (RIL_SimSlotStatus_V1_2 *)calloc(SIM_COUNT, sizeof(RIL_SimSlotStatus_V1_2));
+    RIL_SimSlotStatus_V1_2 pSimSlotStatusList[SIM_COUNT] = {};
 
     getConfigSlotStatus(pSimSlotStatusList);
 
@@ -4420,10 +4419,7 @@ void onIccSlotStatus(RIL_Token t) {
                 SIM_COUNT * sizeof(RIL_SimSlotStatus_V1_2));
     }
 
-    if (pSimSlotStatusList != NULL) {
-        free(pSimSlotStatusList->base.iccid);
-        free(pSimSlotStatusList);
-    }
+    free(pSimSlotStatusList->base.iccid);
 }
 
 /*** Callback methods from the RIL library to us ***/
