@@ -58,18 +58,18 @@ class NetConfig {
  private:
   bool ParseInterfaceAttributes(struct ifaddrs* ifa) {
     struct sockaddr_in* sa;
-    char* addr_str;
+    char* addr_str, *save;
 
     // Gateway
     sa = reinterpret_cast<sockaddr_in*>(ifa->ifa_addr);
     addr_str = inet_ntoa(sa->sin_addr);
-    this->ril_gateway = strtok(addr_str, "\n");
+    this->ril_gateway = strtok_r(addr_str, "\n", &save);
     auto gateway_s_addr = ntohl(sa->sin_addr.s_addr);
 
     // Broadcast
     sa = reinterpret_cast<sockaddr_in*>(ifa->ifa_broadaddr);
     addr_str = inet_ntoa(sa->sin_addr);
-    this->ril_broadcast = strtok(addr_str, "\n");
+    this->ril_broadcast = strtok_r(addr_str, "\n", &save);
     auto broadcast_s_addr = ntohl(sa->sin_addr.s_addr);
 
     // Detect misconfigured network interfaces. All network interfaces must
@@ -105,7 +105,7 @@ class NetConfig {
     struct in_addr addr;
     addr.s_addr = htonl(s_addr);
     addr_str = inet_ntoa(addr);
-    this->ril_ipaddr = strtok(addr_str, "\n");
+    this->ril_ipaddr = strtok_r(addr_str, "\n", &save);
     return true;
   }
 

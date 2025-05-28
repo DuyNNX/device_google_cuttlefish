@@ -45,10 +45,11 @@ constexpr std::pair<int,int> invalid_linux_version = std::pair<int,int>();
 __attribute__((unused)) std::pair<int, int> GetLinuxVersion() {
   struct utsname info;
   if (!uname(&info)) {
-    char* digit = strtok(info.release, "+.-");
+    char* save;
+    char* digit = strtok_r(info.release, "+.-", &save);
     int major = atoi(digit);
     if (digit) {
-      digit = strtok(NULL, "+.-");
+      digit = strtok_r(NULL, "+.-", &save);
       int minor = atoi(digit);
       return std::pair<int,int>{major, minor};
     }
