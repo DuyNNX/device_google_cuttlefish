@@ -1,0 +1,75 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "ddf3da04_6c003cd2",
+        "filename": "shared/auto/audio/carservice/car_audio_configuration.xml",
+        "patchSetId": 2
+      },
+      "lineNbr": 247,
+      "author": {
+        "id": 1003259
+      },
+      "writtenOn": "2025-07-23T08:29:11Z",
+      "side": 1,
+      "message": "I would add an underscore between others and zone: others_zone1\nAlso for all \"others\" volume groups",
+      "range": {
+        "startLine": 247,
+        "startChar": 37,
+        "endLine": 247,
+        "endChar": 48
+      },
+      "fixSuggestions": [
+        {
+          "fixId": "53fd5523_5b88a28a",
+          "description": "prompt_to_edit API",
+          "replacements": [
+            {
+              "path": "shared/auto/audio/carservice/car_audio_configuration.xml",
+              "range": {
+                "startLine": 247,
+                "startChar": 0,
+                "endLine": 248,
+                "endChar": 0
+              },
+              "replacement": "                        \u003cgroup name\u003d\"others_zone1\"\u003e\n"
+            },
+            {
+              "path": "shared/auto/audio/carservice/car_audio_configuration.xml",
+              "range": {
+                "startLine": 261,
+                "startChar": 0,
+                "endLine": 262,
+                "endChar": 0
+              },
+              "replacement": "                        \u003cgroup name\u003d\"others_zone1\"\u003e\n"
+            },
+            {
+              "path": "shared/auto/audio/carservice/car_audio_configuration.xml",
+              "range": {
+                "startLine": 279,
+                "startChar": 0,
+                "endLine": 280,
+                "endChar": 0
+              },
+              "replacement": "                        \u003cgroup name\u003d\"others_zone2\"\u003e\n"
+            },
+            {
+              "path": "shared/auto/audio/carservice/car_audio_configuration.xml",
+              "range": {
+                "startLine": 293,
+                "startChar": 0,
+                "endLine": 294,
+                "endChar": 0
+              },
+              "replacement": "                        \u003cgroup name\u003d\"others_zone2\"\u003e\n"
+            }
+          ]
+        }
+      ],
+      "revId": "95a4b5700f9c2f2caa6358e28ac26197f78987b6",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
