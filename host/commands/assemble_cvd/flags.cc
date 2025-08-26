@@ -1811,8 +1811,12 @@ Result<CuttlefishConfig> InitializeCuttlefishConfiguration(
 
     instance.set_start_pica(is_first_instance && !is_uwb_netsim &&
                             FLAGS_pica_instance_num <= 0);
+
+    // TODO(440435240): Start a vhal proxy server for each instance to avoid
+    // each instance failed to connect to remote host for the vhal proxy server
+    // currently.
     instance.set_start_vhal_proxy_server(
-        is_first_instance && FLAGS_enable_vhal_proxy_server &&
+        FLAGS_enable_vhal_proxy_server &&
         FLAGS_vhal_proxy_server_instance_num <= 0);
 
     // TODO(b/288987294) Remove this when separating environment is done
