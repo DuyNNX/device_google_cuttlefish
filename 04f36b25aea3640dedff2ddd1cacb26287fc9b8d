@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "e2ad4cd8_868d66ab",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 1
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 4367245
+      },
+      "writtenOn": "2025-09-25T05:36:25Z",
+      "side": 1,
+      "message": "1487275: Enable chained vbmeta for boot | https://android-review.googlesource.com/c/device/google/cuttlefish/+/1487275",
+      "revId": "04f36b25aea3640dedff2ddd1cacb26287fc9b8d",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
