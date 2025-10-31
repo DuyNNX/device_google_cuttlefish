@@ -116,4 +116,10 @@ ScopedAStatus RefRadioNetwork::isSecurityAlgorithmsUpdatedEnabled(int32_t serial
                                                           mIsCipheringTransparencyEnabled);
     return ok();
 }
+
+
+ScopedAStatus RefRadioNetwork::getSupportedNetworkAlertCategories(int32_t serial) {
+    respond()->getSupportedNetworkAlertCategoriesResponse(responseInfo(serial), {});
+    return ok();
+}
 }  // namespace cf::ril
