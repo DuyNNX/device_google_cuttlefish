@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "938c3fbb_6976d739",
+        "filename": "/COMMIT_MSG",
+        "patchSetId": 1
+      },
+      "lineNbr": 7,
+      "author": {
+        "id": 1893074
+      },
+      "writtenOn": "2025-11-24T16:10:48Z",
+      "side": 1,
+      "message": "Hey Sungmin!\n\nThanks for submitting the change — it looks good to me. But due to recent AOSP development changes (see the announcement [here](\nhttps://source.android.com/docs/whatsnew/site-updates?year\u003d2025#aosp-changes)), we can’t land this change in AOSP directly. Instead, I’d like to ask you to upload it to the CF Debian package [repository](https://github.com/google/android-cuttlefish), which is now the upstream source for host-side CF development. Once you done with that I will upload it into internal CF as well due to the reasons I mentioned below.\n\n**Important note:** the CF team is still in the process of migrating host binaries to be consumed from the Debian package. `assemble_cvd`, which you’re updating here, hasn’t been migrated yet (here is migrated binaries [list](https://cs.android.com/android/platform/superproject/+/android-latest-release:device/google/cuttlefish/debian_substitution_marker)). This means that even after your change is merged into the GitHub CF repo, you’ll still need to keep it in your CF fork until either (1) the `assemble_cvd` migration is completed, or (2) the next AOSP CF release occurs (which, if I’m not mistaken, happens on a quarterly basis).\n\n@schuffelen@google.com, please correct me if I\u0027m wrong.",
+      "revId": "1255f8ee155af65d020e26f737577624877bf9b5",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
