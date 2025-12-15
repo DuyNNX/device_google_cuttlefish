@@ -130,6 +130,9 @@ class ConnectionController : public webrtc::PeerConnectionObserver {
   void OnRemoveTrack(
       rtc::scoped_refptr<webrtc::RtpReceiverInterface> receiver) override;
 
+  void Shutdown() { shutting_down_.store(true); }
+  bool IsShuttingDown() const { return shutting_down_.load(); }
+
  private:
   friend class CreateSessionDescriptionObserverIntermediate;
   friend class SetSessionDescriptionObserverIntermediate;
@@ -165,6 +168,7 @@ class ConnectionController : public webrtc::PeerConnectionObserver {
   PeerConnectionBuilder& connection_builder_;
   Observer& observer_;
 
+  std::atomic<bool> shutting_down_{false};
   rtc::scoped_refptr<webrtc::PeerConnectionInterface> peer_connection_;
   std::vector<std::unique_ptr<webrtc::IceCandidateInterface>>
       pending_ice_candidates_;

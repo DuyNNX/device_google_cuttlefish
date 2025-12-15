@@ -40,12 +40,20 @@ class CreateSessionDescriptionObserverIntermediate
       : controller_(controller) {}
 
   void OnSuccess(webrtc::SessionDescriptionInterface* desc) override {
+    if (controller_.IsShuttingDown()) {
+      LOG(WARNING) << "Ignoring OnCreateSDPSuccess: Connection is shutting down.";
+      return;
+    }
     auto res = controller_.OnCreateSDPSuccess(desc);
     if (!res.ok()) {
       LOG(ERROR) << res.error().FormatForEnv();
     }
   }
   void OnFailure(webrtc::RTCError error) override {
+    if (controller_.IsShuttingDown()) {
+      LOG(WARNING) << "Ignoring OnCreateSDPFailure: Connection is shutting down.";
+      return;
+    }
     controller_.OnCreateSDPFailure(error);
   }
 
@@ -59,8 +67,19 @@ class SetSessionDescriptionObserverIntermediate
   SetSessionDescriptionObserverIntermediate(ConnectionController& controller)
       : controller_(controller) {}
 
-  void OnSuccess() override { controller_.OnSetLocalDescriptionSuccess(); }
+  void OnSuccess() override {
+    if (controller_.IsShuttingDown()) {
+      LOG(WARNING) << "Ignoring OnSetLocalDescriptionSuccess: Connection is shutting down.";
+      return;
+    }
+    controller_.OnSetLocalDescriptionSuccess();
+
+  }
   void OnFailure(webrtc::RTCError error) override {
+    if (controller_.IsShuttingDown()) {
+      LOG(WARNING) << "Ignoring OnSetLocalDescriptionFailure: Connection is shutting down.";
+      return;
+    }
     controller_.OnSetLocalDescriptionFailure(error);
   }
 
@@ -75,6 +94,10 @@ class SetRemoteDescriptionObserverIntermediate
       : controller_(controller) {}
 
   void OnSetRemoteDescriptionComplete(webrtc::RTCError error) override {
+    if (controller_.IsShuttingDown()) {
+      LOG(WARNING) << "Ignoring OnSetRemoteDescriptionComplete: Connection is shutting down.";
+      return;
+    }
     controller_.OnSetRemoteDescriptionComplete(error);
   }
 
