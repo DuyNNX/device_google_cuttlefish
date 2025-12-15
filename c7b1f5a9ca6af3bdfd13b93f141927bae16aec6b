@@ -1,0 +1,50 @@
+{
+  "comments": [
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "777413ef_c8fb84a8",
+        "filename": "host/frontend/webrtc/libcommon/connection_controller.cpp",
+        "patchSetId": 2
+      },
+      "lineNbr": 47,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2025-12-15T19:42:17Z",
+      "side": 1,
+      "message": "All these changes follow a similar pattern:\n```\nif (constroller_.IsShuttingDown()) {\n  return;\n}\ncontroller_.DoSomething();\n```\nIt would be better then to make `IsShuttingDown` private to `ConnectionController` and add the check and early exit to that class\u0027 corresponding functions instead of here.",
+      "range": {
+        "startLine": 43,
+        "startChar": 4,
+        "endLine": 47,
+        "endChar": 52
+      },
+      "revId": "c7b1f5a9ca6af3bdfd13b93f141927bae16aec6b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    },
+    {
+      "unresolved": true,
+      "key": {
+        "uuid": "824dbb70_511ca5dd",
+        "filename": "host/frontend/webrtc/libcommon/connection_controller.h",
+        "patchSetId": 2
+      },
+      "lineNbr": 171,
+      "author": {
+        "id": 1110304
+      },
+      "writtenOn": "2025-12-15T19:42:17Z",
+      "side": 1,
+      "message": "Using an atomic type isn\u0027t helping much here. It\u0027s not necessary if the call to `Shutdown` happens on the same thread as the calls to the callbacks. If it happens in different threads, then it would be possible for the call to `Shutdown` to arrive just after it has been checked but before the corresponding action is taken on the controller.\n\nI\u0027m not 100% sure, but I think the shutdown and the callbacks always happen on the signaling thread, so this variable could be just `bool`. Otherwise it needs to be protected by a mutex.",
+      "range": {
+        "startLine": 171,
+        "startChar": 2,
+        "endLine": 171,
+        "endChar": 13
+      },
+      "revId": "c7b1f5a9ca6af3bdfd13b93f141927bae16aec6b",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
