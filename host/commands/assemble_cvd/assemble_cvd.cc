@@ -271,6 +271,7 @@ Result<std::set<std::string>> PreservingOnResume(
   preserving.insert("persistent_vbmeta.img");
   preserving.insert("oemlock_secure");
   preserving.insert("oemlock_insecure");
+  preserving.insert("esp.img");
   // Preserve logs if restoring from a snapshot.
   if (!snapshot_path.empty()) {
     preserving.insert("kernel.log");

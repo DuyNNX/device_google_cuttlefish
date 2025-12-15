@@ -380,8 +380,12 @@ Result<void> InitializeEspImage(
   const auto esp_required_for_boot_flow =
       EspRequiredForBootFlow(instance.boot_flow());
   if (is_not_gem5 && esp_required_for_boot_flow) {
-    LOG(DEBUG) << "creating esp_image: " << instance.esp_image_path();
-    CF_EXPECT(BuildOSImage(instance));
+    if (FileHasContent(instance.esp_image_path())) {
+      LOG(DEBUG) << "esp_image already exists: " << instance.esp_image_path();
+    } else {
+      LOG(DEBUG) << "creating esp_image: " << instance.esp_image_path();
+      CF_EXPECT(BuildOSImage(instance));
+    }
   }
   return {};
 }
