@@ -1,0 +1,21 @@
+{
+  "comments": [
+    {
+      "unresolved": false,
+      "key": {
+        "uuid": "8ece5ba0_8f08884a",
+        "filename": "/PATCHSET_LEVEL",
+        "patchSetId": 5
+      },
+      "lineNbr": 0,
+      "author": {
+        "id": 1722414
+      },
+      "writtenOn": "2025-12-15T04:19:57Z",
+      "side": 1,
+      "message": "Hi Dmitrii and Cody,\n\nThere’s a situation where the esp image is being rebuilt every time, which causes the overlay image to be regenerated as well.\nI’ve modified it so that the esp image is preserved instead.\nIf we need to create a new esp when a different kernel or initramfs is passed,\nI’m considering storing and comparing the file’s hash to handle that case.\nI’d like to hear your thoughts on this.",
+      "revId": "3f7ac95b1c36ee47289eb2f4dc24996d083dad2e",
+      "serverId": "85c56323-6fa9-3386-8a01-6480fb634889"
+    }
+  ]
+}
